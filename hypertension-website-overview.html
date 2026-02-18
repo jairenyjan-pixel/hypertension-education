@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hypertension Patient Education — Redesigned</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C0392B;
+    --red-light: #E74C3C;
+    --red-pale: #fdecea;
+    --orange: #E67E22;
+    --green: #1E8449;
+    --green-light: #27AE60;
+    --dark: #1a1a1a;
+    --mid: #3d3d3d;
+    --light: #f8f4f0;
+    --white: #ffffff;
+    --cream: #FDF6EC;
+    --border: #e8ddd4;
+    --shadow: 0 8px 40px rgba(0,0,0,0.10);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--dark);
+    padding: 0 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--red);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+  .nav-logo span { color: var(--red-light); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--red-light); }
+  .nav-badge {
+    background: var(--red);
+    color: white;
+    font-size: 0.72rem;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--dark);
+    min-height: 520px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(192,57,43,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-left {
+    padding: 5rem 3rem 4rem 3.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(192,57,43,0.2);
+    border: 1px solid rgba(192,57,43,0.5);
+    color: #E74C3C;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    width: fit-content;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 em {
+    color: var(--red-light);
+    font-style: normal;
+  }
+  .hero-sub {
+    color: #aaa;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    max-width: 440px;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary:hover { background: var(--red-light); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: white;
+    border: 1.5px solid #555;
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-outline:hover { border-color: #aaa; }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+  }
+  .bp-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 2rem 2.5rem;
+    width: 100%;
+    max-width: 340px;
+    backdrop-filter: blur(8px);
+  }
+  .bp-card h3 {
+    color: #aaa;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+  }
+  .bp-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    margin-bottom: 0.4rem;
+  }
+  .bp-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: white;
+    line-height: 1;
+  }
+  .bp-unit { color: #888; font-size: 1rem; }
+  .bp-label { color: #aaa; font-size: 0.9rem; margin-bottom: 1.4rem; }
+  .bp-bar-wrap { margin-bottom: 0.6rem; }
+  .bp-bar-label { display: flex; justify-content: space-between; font-size: 0.75rem; color: #888; margin-bottom: 4px; }
+  .bp-bar { height: 6px; border-radius: 3px; background: #333; overflow: hidden; }
+  .bp-bar-fill { height: 100%; border-radius: 3px; }
+  .fill-green { width: 30%; background: var(--green-light); }
+  .fill-yellow { width: 55%; background: var(--orange); }
+  .fill-red { width: 85%; background: var(--red); }
+  .fill-darkred { width: 100%; background: #8b0000; }
+  .bp-stages-note { color: #666; font-size: 0.72rem; margin-top: 1rem; }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: var(--red);
+    padding: 1.5rem 3.5rem;
+    display: flex;
+    gap: 3rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: white;
+    font-weight: 700;
+  }
+  .stat-desc { color: rgba(255,255,255,0.75); font-size: 0.8rem; margin-top: 2px; }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--red);
+    margin-bottom: 0.7rem;
+  }
+
+  /* ── PATIENT ED SECTION ── */
+  .patient-ed {
+    padding: 5rem 3.5rem;
+    background: var(--white);
+  }
+  .patient-ed-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: end;
+    margin-bottom: 3rem;
+  }
+  .patient-ed-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    line-height: 1.2;
+    color: var(--dark);
+  }
+  .patient-ed-header p {
+    color: #666;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .ed-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .ed-card {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--cream);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .ed-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .ed-card-icon {
+    padding: 2rem 2rem 1rem;
+    font-size: 2.5rem;
+  }
+  .ed-card-body { padding: 0 2rem 2rem; }
+  .ed-card-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    margin-bottom: 0.6rem;
+    color: var(--dark);
+  }
+  .ed-card-body p { color: #666; font-size: 0.9rem; line-height: 1.65; margin-bottom: 1rem; }
+  .ed-card-link {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--red);
+    text-decoration: none;
+    letter-spacing: 0.3px;
+  }
+  .ed-card-link::after { content: ' →'; }
+  .ed-card.featured {
+    background: var(--dark);
+    border-color: var(--dark);
+    grid-column: span 1;
+  }
+  .ed-card.featured .ed-card-body h3 { color: white; }
+  .ed-card.featured .ed-card-body p { color: #aaa; }
+  .ed-card.featured .ed-card-link { color: var(--red-light); }
+
+  /* ── BP STAGE CHART ── */
+  .stage-section {
+    padding: 5rem 3.5rem;
+    background: var(--light);
+  }
+  .stage-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+  }
+  .stage-section > p { color: #666; margin-bottom: 2.5rem; font-size: 1rem; }
+  .stage-table {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .stage-row {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1.5fr 2fr;
+    align-items: center;
+  }
+  .stage-row.header {
+    background: var(--dark);
+    color: white;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 1rem 1.5rem;
+  }
+  .stage-row:not(.header) {
+    background: white;
+    padding: 1.1rem 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .stage-row:not(.header) .stage-name { font-weight: 600; font-size: 0.95rem; }
+  .stage-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .pill-green { background: #d4efdf; color: #1E8449; }
+  .pill-yellow { background: #fdebd0; color: #A04000; }
+  .pill-orange { background: #fde8d8; color: #BA4A00; }
+  .pill-red { background: #fadbd8; color: #922B21; }
+
+  /* ── CHECKLIST / SELF MGMT ── */
+  .checklist-section {
+    padding: 5rem 3.5rem;
+    background: var(--dark);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .checklist-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: white;
+    margin-bottom: 0.5rem;
+  }
+  .checklist-section > div > p { color: #888; font-size: 1rem; line-height: 1.65; margin-bottom: 1.5rem; }
+  .check-items { display: flex; flex-direction: column; gap: 1rem; }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 1rem 1.2rem;
+    border-radius: 10px;
+    transition: background 0.2s;
+  }
+  .check-item:hover { background: rgba(255,255,255,0.09); }
+  .check-box {
+    width: 22px; height: 22px;
+    border-radius: 5px;
+    border: 2px solid var(--red);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    color: var(--red-light);
+    background: rgba(192,57,43,0.15);
+  }
+  .check-text { color: #ddd; font-size: 0.92rem; line-height: 1.5; }
+  .check-text strong { color: white; display: block; font-size: 0.95rem; }
+
+  /* ── VIGNETTE ── */
+  .vignette-section {
+    padding: 5rem 3.5rem;
+    background: var(--cream);
+    border-top: 1px solid var(--border);
+  }
+  .vignette-header { text-align: center; margin-bottom: 3rem; }
+  .vignette-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+  }
+  .vignette-header p { color: #888; margin-top: 0.5rem; }
+  .vignette-card {
+    max-width: 760px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 16px;
+    padding: 3rem;
+    border-left: 5px solid var(--red);
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  .vignette-quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    color: var(--red-pale);
+    position: absolute;
+    top: 1rem; left: 1.5rem;
+    line-height: 1;
+    user-select: none;
+  }
+  .vignette-card p {
+    color: #444;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+    position: relative;
+    z-index: 1;
+  }
+  .vignette-card p:first-of-type { padding-top: 2rem; }
+  .vignette-byline {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: #888;
+    font-style: italic;
+  }
+
+  /* ── REFERENCES ── */
+  .ref-section {
+    padding: 3rem 3.5rem;
+    background: white;
+    border-top: 1px solid var(--border);
+  }
+  .ref-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--dark);
+  }
+  .ref-list { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .ref-badge {
+    background: var(--light);
+    border: 1px solid var(--border);
+    color: #555;
+    font-size: 0.78rem;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 2rem 3.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 3px solid var(--red);
+  }
+  footer .foot-logo {
+    font-family: 'Playfair Display', serif;
+    color: white;
+    font-size: 1.1rem;
+  }
+  footer .foot-logo span { color: var(--red-light); }
+  footer p { color: #666; font-size: 0.78rem; }
+
+  /* ── ANNOTATION BADGES ── */
+  .new-badge {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    font-size: 0.65rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+
+  /* ── ANIMATE ON LOAD ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left > * { animation: fadeUp 0.6s ease both; }
+  .hero-left > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero-left > *:nth-child(2) { animation-delay: 0.15s; }
+  .hero-left > *:nth-child(3) { animation-delay: 0.25s; }
+  .hero-left > *:nth-child(4) { animation-delay: 0.35s; }
+  .hero-right { animation: fadeUp 0.7s 0.4s ease both; }
+
+  /* ── IMPROVEMENT ANNOTATION PANEL ── */
+  .annotation-strip {
+    background: #1a3a4a;
+    border-left: 4px solid #4FC3F7;
+    padding: 1rem 2rem;
+    margin: 0;
+    font-size: 0.82rem;
+    color: #b0d4e3;
+    letter-spacing: 0.2px;
+  }
+  .annotation-strip strong { color: #4FC3F7; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">HYPER<span>TENSION</span></div>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Health Information</a>
+    <a href="#" class="active">Patient Education</a>
+    <a href="#">Ethics & Disclaimer</a>
+  </div>
+  <div class="nav-badge">Nurse-Led ✦ Evidence-Based</div>
+</nav>
+<div class="annotation-strip">
+  <strong>🔵 Improvement:</strong> Navigation now includes a trust badge ("Nurse-Led · Evidence-Based") and active page highlighting so users always know where they are.
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Patient Education</div>
+    <h1>1 in 3 adults has<br><em>high blood pressure.</em><br>Most don't know it.</h1>
+    <p class="hero-sub">Managing hypertension is a marathon, not a sprint. Small, consistent changes in your daily habits can lead to significant drops in blood pressure — and protect your heart, brain, and kidneys for years to come.</p>
+    <div class="hero-cta">
+      <button class="btn-primary">Start Learning Today</button>
+      <button class="btn-outline">Know Your Numbers</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="bp-card">
+      <h3>Blood Pressure Classification</h3>
+      <div class="bp-stat">
+        <div class="bp-num">120</div>
+        <div class="bp-unit">/80 mmHg</div>
+      </div>
+      <div class="bp-label">Normal — Your target range</div>
+      <div class="bp-bar-wrap">
+        <div class="bp-bar-label"><span>Normal</span><span>&lt;120/80</span></div>
+        <div class="bp-bar"><div class="bp-bar-fill fill-green"></div></div>
+      </div>
+      <div class="bp-bar-wrap">
+        <div class="bp-bar-label"><span>Elevated</span><span>120–129/&lt;80</span></div>
+        <div class="bp-bar"><div class="bp-bar-fill fill-yellow"></div></div>
+      </div>
+      <div class="bp-bar-wrap">
+        <div class="bp-bar-label"><span>Stage 1</span><span>130–139/80–89</span></div>
+        <div class="bp-bar"><div class="bp-bar-fill fill-red"></div></div>
+      </div>
+      <div class="bp-bar-wrap">
+        <div class="bp-bar-label"><span>Stage 2</span><span>≥140/≥90</span></div>
+        <div class="bp-bar"><div class="bp-bar-fill fill-darkred"></div></div>
+      </div>
+      <div class="bp-stages-note">Based on 2017 AHA/ACC Hypertension Guidelines</div>
+    </div>
+  </div>
+</section>
+<div class="annotation-strip">
+  <strong>🔵 Improvement:</strong> Hero now opens with a bold statistical hook and includes an interactive BP classification visual — replacing the plain decorative image. Patients immediately see "where they stand."
+</div>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-num">47%</div>
+    <div class="stat-desc">of US adults have hypertension</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">24%</div>
+    <div class="stat-desc">have their BP under control</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">#1</div>
+    <div class="stat-desc">modifiable risk for heart disease</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">5–10</div>
+    <div class="stat-desc">mmHg drop possible with lifestyle changes</div>
+  </div>
+</div>
+<div class="annotation-strip">
+  <strong>🔵 Improvement:</strong> Statistics strip creates urgency and context — clinically relevant numbers sourced from AHA/CDC. Replaces the blank space between the banner and body content.
+</div>
+
+<!-- PATIENT EDUCATION CARDS -->
+<section class="patient-ed">
+  <div class="patient-ed-header">
+    <div>
+      <span class="section-label">Patient Education</span>
+      <h2>Your roadmap to<br>lower blood pressure</h2>
+    </div>
+    <p>Evidence-based strategies used by nurses and clinicians to help patients manage hypertension through lifestyle. Each topic below is designed to be clear, actionable, and rooted in current clinical guidelines.</p>
+  </div>
+  <div class="ed-cards">
+    <div class="ed-card">
+      <div class="ed-card-icon">🥗</div>
+      <div class="ed-card-body">
+        <h3>DASH Diet</h3>
+        <p>The Dietary Approaches to Stop Hypertension (DASH) eating plan can lower systolic BP by 8–14 mmHg. Learn which foods to increase and which to limit.</p>
+        <a class="ed-card-link" href="#">Explore DASH Diet</a>
+      </div>
+    </div>
+    <div class="ed-card">
+      <div class="ed-card-icon">🏃</div>
+      <div class="ed-card-body">
+        <h3>Exercise Guidelines</h3>
+        <p>Regular aerobic activity for 30 minutes, 5 days a week can reduce systolic BP by 5–8 mmHg. Find an exercise plan that fits your lifestyle.</p>
+        <a class="ed-card-link" href="#">View Exercise Guide</a>
+      </div>
+    </div>
+    <div class="ed-card featured">
+      <div class="ed-card-icon">⚖️</div>
+      <div class="ed-card-body">
+        <h3>Weight & Stress Management <span class="new-badge">UPDATED</span></h3>
+        <p>Losing just 5–10 lbs can meaningfully reduce blood pressure. Chronic stress raises cortisol — learn techniques that work.</p>
+        <a class="ed-card-link" href="#">Learn More</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="annotation-strip">
+  <strong>🔵 Improvement:</strong> Sub-topics are now visually distinct cards with icons, clinical data points, and clear call-to-action links. Users no longer need to guess what each section contains.
+</div>
+
+<!-- BP STAGES TABLE -->
+<section class="stage-section">
+  <span class="section-label">Know Your Numbers</span>
+  <h2>Blood Pressure Stages at a Glance</h2>
+  <p>Use this chart to understand your reading and what action to take. Bring this to your next appointment.</p>
+  <div class="stage-table">
+    <div class="stage-row header">
+      <div>Stage</div>
+      <div>Systolic (top)</div>
+      <div>Diastolic (bottom)</div>
+      <div>Recommended Action</div>
+    </div>
+    <div class="stage-row">
+      <div class="stage-name">Normal <span class="stage-pill pill-green">✓ Goal</span></div>
+      <div>&lt; 120 mmHg</div>
+      <div>&lt; 80 mmHg</div>
+      <div>Maintain healthy lifestyle</div>
+    </div>
+    <div class="stage-row">
+      <div class="stage-name">Elevated <span class="stage-pill pill-yellow">Watch</span></div>
+      <div>120–129 mmHg</div>
+      <div>&lt; 80 mmHg</div>
+      <div>Lifestyle changes, monitor BP</div>
+    </div>
+    <div class="stage-row">
+      <div class="stage-name">Stage 1 HTN <span class="stage-pill pill-orange">Act</span></div>
+      <div>130–139 mmHg</div>
+      <div>80–89 mmHg</div>
+      <div>Lifestyle + possible medication</div>
+    </div>
+    <div class="stage-row">
+      <div class="stage-name">Stage 2 HTN <span class="stage-pill pill-red">Urgent</span></div>
+      <div>≥ 140 mmHg</div>
+      <div>≥ 90 mmHg</div>
+      <div>Medication + lifestyle changes</div>
+    </div>
+  </div>
+</section>
+<div class="annotation-strip">
+  <strong>🔵 Improvement:</strong> Replaces text-only stage descriptions with a color-coded reference table. Patients can self-identify their stage and understand the urgency of action — health literacy best practice.
+</div>
+
+<!-- SELF-MANAGEMENT CHECKLIST -->
+<section class="checklist-section">
+  <div>
+    <span class="section-label" style="color:#4FC3F7;">Daily Self-Management</span>
+    <h2>Your Daily<br>BP Action Plan</h2>
+    <p>Evidence-based self-management strategies. Check off what you're doing — and set goals for what's next. Small steps add up to real results.</p>
+    <button class="btn-primary" style="margin-top:0.5rem;">Download Printable Version</button>
+  </div>
+  <div class="check-items">
+    <div class="check-item">
+      <div class="check-box">✓</div>
+      <div class="check-text"><strong>Monitor BP daily</strong> Take readings at the same time each morning. Record in a log or app to share with your provider.</div>
+    </div>
+    <div class="check-item">
+      <div class="check-box">✓</div>
+      <div class="check-text"><strong>Limit sodium to &lt;2,300 mg/day</strong> Read food labels. Most sodium comes from processed and restaurant foods.</div>
+    </div>
+    <div class="check-item">
+      <div class="check-box"></div>
+      <div class="check-text"><strong>30 minutes of walking, 5x/week</strong> Even 3 ten-minute walks throughout the day counts toward your goal.</div>
+    </div>
+    <div class="check-item">
+      <div class="check-box"></div>
+      <div class="check-text"><strong>Take medications as prescribed</strong> Never skip doses. Talk to your nurse or doctor before stopping any medication.</div>
+    </div>
+    <div class="check-item">
+      <div class="check-box"></div>
+      <div class="check-text"><strong>Keep all follow-up appointments</strong> Regular checkups help catch changes early and adjust your care plan.</div>
+    </div>
+  </div>
+</section>
+<div class="annotation-strip">
+  <strong>🔵 Improvement:</strong> Interactive-style self-management checklist replaces passive reading with active engagement. Aligned with nursing's therapeutic goal of empowering patient self-efficacy.
+</div>
+
+<!-- PATIENT VIGNETTE -->
+<section class="vignette-section">
+  <div class="vignette-header">
+    <span class="section-label">Patient Story</span>
+    <h2>A Real-Life Example</h2>
+    <p>Names and details are fictional. Used for educational purposes only.</p>
+  </div>
+  <div class="vignette-card">
+    <div class="vignette-quote-mark">"</div>
+    <p>Maria, 52, had no idea she had high blood pressure. She felt fine — no headaches, no dizziness. It wasn't until a routine checkup that her nurse discovered a reading of 148/92 mmHg. Her provider classified this as Stage 2 Hypertension.</p>
+    <p>Over the next three months, Maria worked with her care team to reduce her sodium intake, start 20-minute evening walks, and practice breathing exercises before bed. At her next visit, her blood pressure had dropped to 130/84 mmHg — a Stage 1 reading and a sign of real progress.</p>
+    <p>Her nurse reminded her that hypertension is manageable. "You don't have to be perfect," her nurse said. "You just have to be consistent."</p>
+    <div class="vignette-byline">Fictional patient scenario. Created for educational illustration purposes. Always consult your healthcare provider for personalized advice.</div>
+  </div>
+</section>
+<div class="annotation-strip">
+  <strong>🔵 Improvement:</strong> Narrative-based patient vignette humanizes clinical information — a core technique in BSN/RN-level patient health education. Creates emotional connection and motivation.
+</div>
+
+<!-- REFERENCES -->
+<section class="ref-section">
+  <h3>Evidence-Based Sources</h3>
+  <div class="ref-list">
+    <span class="ref-badge">AHA/ACC 2017 Hypertension Guidelines</span>
+    <span class="ref-badge">JNC 8 Panel Report</span>
+    <span class="ref-badge">Healthy People 2030 — Hypertension</span>
+    <span class="ref-badge">National Heart, Lung, and Blood Institute — DASH Diet</span>
+    <span class="ref-badge">CDC — Hypertension Facts</span>
+    <span class="ref-badge">Whelton et al. (2018). JACC</span>
+  </div>
+</section>
+<div class="annotation-strip">
+  <strong>🔵 Improvement:</strong> Visible citation strip establishes academic credibility — essential for a nurse-authored, degree-level health education site. Differentiates it from generic health blogs.
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">HYPER<span>TENSION</span> Patient Education</div>
+  <p>Nurse-led | Evidence-Based | For Educational Purposes Only</p>
+  <p style="color:#555; font-size:0.75rem;">© 2025 · Not a substitute for professional medical advice</p>
+</footer>
+
+</body>
+</html>
